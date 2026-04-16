@@ -25,7 +25,10 @@ class AvaliacaoPedidoController {
 
       return res.status(201).json(avaliacao);
     } catch (error) {
-     return res.status(400).json({ error: error.message });
+        return res.status(400).json({ 
+            error: "Erro ao processar avaliação",
+            details: error.message 
+          });
     }
   }
 }
