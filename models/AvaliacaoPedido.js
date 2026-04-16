@@ -2,7 +2,7 @@ import { Model, DataTypes } from 'sequelize';
 import sequelize from "./Database.js";
 
 export default class AvaliacaoPedido extends Model {
-    
+
     static associate(models) {
         Avaliacao.belongsTo(models.Pedido, {
             foreignKey: 'pedido_id',
@@ -38,7 +38,7 @@ AvaliacaoPedido.init(
     {
         sequelize,
         modelName: 'AvaliacaoPedido',
-        tableName: 'avaliacoesPedidos',
+        tableName: 'avaliacoes_pedidos',
         timestamps: true,
         paranoid: true
     }
