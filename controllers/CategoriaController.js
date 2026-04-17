@@ -16,7 +16,10 @@ class CategoriaController {
 
   async index(req, res) {
     try {
-      const categorias = await Categoria.findAll();
+      const categorias = await Categoria.findAll({
+        include: [{ model: Produto, as: 'produtos' }]
+      });
+
       if (categorias.length === 0) {
         return res.status(404).json({ error: "Nenhuma categoria encontrada" });
       }
@@ -29,7 +32,10 @@ class CategoriaController {
   async show(req, res) {
     try {
       const { id } = req.params;
-      const categoria = await Categoria.findByPk(id);
+      const categoria = await Categoria.findByPk(id, {
+        include: [{ model: Produto, as: 'produtos' }]
+      });
+
       if (!categoria) {
         return res.status(404).json({ error: "Categoria não encontrada" });
       }
@@ -53,7 +59,7 @@ class CategoriaController {
     }
   }
 
-  
+
   async destroy(req, res) {
     try {
       const { id } = req.params;

@@ -18,13 +18,37 @@ class PedidoController {
   
   async index(req, res) {
     try {
-      const pedidos = await Pedido.findAll();
+      const pedidos = await Pedido.findAll({
+        include: [
+          { model: Entrega, as: 'entrega' },
+          { model: AvaliacaoPedido, as: 'avaliacao' }
+        ]
+      });
       
       if (pedidos.length === 0) {
         return res.status(404).json({ error: "Não há pedidos cadastrados" });
       }
       
       return res.status(200).json(pedidos);
+    } catch (error) {
+      return res.status(500).json({ error: error.message });
+    }
+  }
+
+  async show(req, res) {
+    try {
+      const { id } = req.params;
+      const pedido = await Pedido.findByPk(id, {
+        include: [
+          { model: Entrega, as: 'entrega' },
+          { model: AvaliacaoPedido, as: 'avaliacao' }
+        ]
+      });
+
+      if (!pedido) {
+        return res.status(404).json({ error: "Pedido não encontrado" });
+      }
+      return res.status(200).json(pedido);
     } catch (error) {
       return res.status(500).json({ error: error.message });
     }
