@@ -4,11 +4,11 @@ import CategoriaController from  '../controllers/CategoriaController.js';
 
 const router = Router();
 
-router.post('/', CategoriaController.create);
-router.get('/', CategoriaController.findAll);
-router.get('/:id', CategoriaController.findById);
+router.get('/', CategoriaController.index);
+router.get('/:id', CategoriaController.show);
+router.post('/', CategoriaController.store);
 router.put('/:id', CategoriaController.update);
-router.delete('/:id', CategoriaController.delete);
-router.put('/restaure/:id', CategoriaController.restaure);
+router.delete('/:id', CategoriaController.destroy);
+router.put('/restore/:id', CategoriaController.restore);
 
 export default router;

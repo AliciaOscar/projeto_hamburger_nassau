@@ -39,7 +39,7 @@ Pedido.init(
   sequelize,
   {
     tableName: "pedidos",
-    timestamps: true, // criar os campos deleteAt e updatedAt
+    timestamps: true,
     paranoid: true,
   }
 );
