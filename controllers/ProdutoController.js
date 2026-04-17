@@ -1,57 +1,68 @@
 import Produto from '../models/Produto.js';
 
-export const criar = async (req, res) => {
-    try {
-        const produto = await Produto.create(req.body);
-        res.status(201).json(produto);
-    } catch (error) {
-        res.status(400).json({ erro: error.message });
-    }
-};
+class ProdutoController {
 
-export const listar = async (req, res) => {
+  async index(req, res) {
     try {
-        const produtos = await Produto.findAll();
-        res.status(200).json(produtos);
+      const produtos = await Produto.findAll();
+      return res.status(200).json(produtos);
     } catch (error) {
-        res.status(500).json({ erro: error.message });
+      return res.status(500).json({ erro: error.message });
     }
-};
+  }
 
-export const obterPorId = async (req, res) => {
+  async show(req, res) {
     try {
-        const produto = await Produto.findByPk(req.params.id);
-        if (!produto) {
-            return res.status(404).json({ erro: 'Produto não encontrado' });
-        }
-        res.status(200).json(produto);
+      const { id } = req.params;
+      const produto = await Produto.findByPk(id);
+      if (!produto) {
+        return res.status(404).json({ erro: 'Produto não encontrado' });
+      }
+      return res.status(200).json(produto);
     } catch (error) {
-        res.status(500).json({ erro: error.message });
+      return res.status(500).json({ erro: error.message });
     }
-};
+  }
 
-export const atualizar = async (req, res) => {
+  async store(req, res) {
     try {
-        const produto = await Produto.findByPk(req.params.id);
-        if (!produto) {
-            return res.status(404).json({ erro: 'Produto não encontrado' });
-        }
-        await produto.update(req.body);
-        res.status(200).json(produto);
+      const produto = await Produto.create(req.body);
+      return res.status(201).json(produto);
     } catch (error) {
-        res.status(400).json({ erro: error.message });
+      return res.status(400).json({ 
+        erro: "Erro ao criar produto",
+        details: error.message 
+      });
     }
-};
+  }
 
-export const deletar = async (req, res) => {
+  async update(req, res) {
     try {
-        const produto = await Produto.findByPk(req.params.id);
-        if (!produto) {
-            return res.status(404).json({ erro: 'Produto não encontrado' });
-        }
-        await produto.destroy();
-        res.status(204).send();
+      const { id } = req.params;
+      const produto = await Produto.findByPk(id);
+      if (!produto) {
+        return res.status(404).json({ erro: 'Produto não encontrado' });
+      }
+      await produto.update(req.body);
+      return res.status(200).json(produto);
     } catch (error) {
-        res.status(500).json({ erro: error.message });
+      return res.status(400).json({ erro: error.message });
     }
-};
+  }
+
+  async destroy(req, res) {
+    try {
+      const { id } = req.params;
+      const produto = await Produto.findByPk(id);
+      if (!produto) {
+        return res.status(404).json({ erro: 'Produto não encontrado' });
+      }
+      await produto.destroy();
+      return res.status(204).send();
+    } catch (error) {
+      return res.status(500).json({ erro: error.message });
+    }
+  }
+}
+
+export default new ProdutoController();
